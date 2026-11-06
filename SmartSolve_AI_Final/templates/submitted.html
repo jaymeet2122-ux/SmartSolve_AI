@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Complaint Submitted | SmartSolve AI{% endblock %}
+{% block content %}
+<div class="panel p-4 mx-auto result-panel">
+  <div class="success-icon">✓</div>
+  <span class="eyebrow">COMPLAINT REGISTERED</span>
+  <h1 class="h3 fw-bold mt-2">Your complaint has been submitted</h1>
+  <p class="text-secondary">Save your tracking ID and use it to check the complaint status later.</p>
+  <div class="tracking-box my-3">
+    <div class="small text-secondary">YOUR TRACKING ID</div>
+    <div class="h4 fw-bold mb-0">{{ tracking_id }}</div>
+  </div>
+  <div class="row g-3">
+    <div class="col-sm-6"><small class="text-secondary">Predicted category</small><div class="fw-semibold">{{ category }}</div></div>
+    <div class="col-sm-6"><small class="text-secondary">Priority</small><div><span class="priority {{ priority|lower }}">{{ priority }}</span></div></div>
+    <div class="col-sm-6"><small class="text-secondary">Suggested department</small><div class="fw-semibold">{{ department }}</div></div>
+    <div class="col-sm-6"><small class="text-secondary">AI confidence score</small><div class="fw-semibold">{{ (confidence * 100)|round(1) }}%</div></div>
+  </div>
+  <div class="alert alert-info mt-3 mb-3"><b>Suggested next step:</b> {{ suggestion }}</div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-primary" href="{{ url_for('track') }}">Track this complaint</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Submit another complaint</a>
+  </div>
+</div>
+{% endblock %}

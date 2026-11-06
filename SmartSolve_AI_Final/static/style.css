@@ -1,0 +1,137 @@
+:root { --ink:#17233b; --muted:#68758b; --blue:#315fce; --line:#e7ebf2; }
+body { background:#f4f7fb; color:var(--ink); font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+.nav-main { background:#14213d; }
+.navbar-brand { letter-spacing:.2px; }
+.hero { background:linear-gradient(120deg,#fff 10%,#eaf1ff 100%); border:1px solid #e0e8f7; border-radius:22px; }
+.eyebrow { color:#315fce; font-size:.72rem; font-weight:800; letter-spacing:1.5px; }
+.accent { color:#315fce; }
+.panel { background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 8px 28px rgba(30,50,90,.045); }
+.form-control,.form-select { border-color:#dce3ee; padding:.72rem .85rem; }
+.form-control:focus,.form-select:focus { border-color:#7595e5; box-shadow:0 0 0 .2rem rgba(49,95,206,.12); }
+.btn-primary { background:#315fce; border-color:#315fce; }
+.btn-primary:hover { background:#244da9; border-color:#244da9; }
+.chip { background:#fff; color:#315fce; border:1px solid #d9e4fb; border-radius:30px; padding:7px 12px; font-size:.82rem; font-weight:600; }
+.steps { padding-left:1.2rem; }
+.steps li { padding:0 0 17px 7px; }
+.steps li:last-child { padding-bottom:0; }
+.steps li b,.steps li span { display:block; }
+.steps li span { color:var(--muted); font-size:.9rem; }
+.category-grid { display:flex; flex-wrap:wrap; gap:8px; }
+.category-grid span { background:#f0f4fb; padding:8px 11px; border-radius:9px; font-size:.85rem; }
+.result-panel { max-width:760px; }
+.login-panel { max-width:460px; }
+.success-icon { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#e4f7ed; color:#16834c; font-size:1.6rem; font-weight:800; margin-bottom:18px; }
+.tracking-box { background:#f4f7fc; border:1px dashed #b9c8e3; border-radius:14px; padding:18px; }
+.metric { background:#f8faff; border:1px solid #e8edf6; border-radius:12px; padding:14px; height:100%; }
+.metric small { display:block; color:var(--muted); margin-bottom:5px; }
+.metric strong { display:block; }
+.status-pill,.priority { display:inline-block; border-radius:30px; padding:5px 9px; background:#edf2ff; color:#315fce; font-size:.78rem; font-weight:700; white-space:nowrap; }
+.priority.urgent { background:#ffe8e8; color:#b42318; }
+.priority.high { background:#fff1db; color:#9a5b00; }
+.priority.normal { background:#e8f7ef; color:#167346; }
+.stat-card { height:100%; background:#fff; border:1px solid var(--line); border-radius:15px; padding:18px; }
+.stat-card small { color:var(--muted); }
+.stat-card div { font-size:2rem; font-weight:800; margin-top:5px; }
+.table { font-size:.88rem; }
+.table thead th { color:#68758b; font-size:.76rem; text-transform:uppercase; letter-spacing:.5px; white-space:nowrap; }
+.empty-state { background:#f8faff; border-radius:12px; padding:35px; text-align:center; color:var(--muted); }
+footer { color:#8290a5 !important; }
+
+
+/* SmartSolve AI admin dashboard enhancements */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(30,50,90,.08);
+}
+.stat-card small {
+  display: block;
+  font-size: .82rem;
+  font-weight: 600;
+}
+.stat-card div {
+  line-height: 1.2;
+  color: var(--ink);
+}
+.panel {
+  min-width: 0;
+}
+.panel h2 {
+  color: var(--ink);
+}
+#categoryChart,
+#statusChart {
+  width: 100% !important;
+  max-height: 320px;
+}
+#complaintsTable {
+  min-width: 1050px;
+  margin-bottom: 0;
+}
+#complaintsTable tbody tr {
+  transition: background-color .15s ease;
+}
+#complaintsTable tbody tr:hover {
+  background: #f7f9ff;
+}
+#complaintsTable td {
+  vertical-align: middle;
+}
+#complaintsTable td:nth-child(2) {
+  min-width: 220px;
+  max-width: 330px;
+  overflow-wrap: anywhere;
+}
+#complaintsTable td:nth-child(3) {
+  min-width: 185px;
+}
+#complaintsTable td form {
+  min-width: 190px;
+}
+#complaintsTable .form-select {
+  min-width: 125px;
+}
+.status-pill {
+  background: #edf2ff;
+  color: #315fce;
+}
+.status-pill:has(+ .priority) {
+  white-space: nowrap;
+}
+#complaintSearch {
+  min-width: 220px;
+}
+#clearFilters {
+  white-space: nowrap;
+}
+.priority.urgent {
+  background: #ffe8e8;
+  color: #b42318;
+}
+.priority.high {
+  background: #fff1db;
+  color: #9a5b00;
+}
+.priority.normal {
+  background: #e8f7ef;
+  color: #167346;
+}
+@media (max-width: 767.98px) {
+  .stat-card {
+    padding: 14px;
+  }
+  .stat-card div {
+    font-size: 1.65rem;
+  }
+  .panel {
+    border-radius: 14px;
+  }
+  #categoryChart,
+  #statusChart {
+    max-height: 260px;
+  }
+}
